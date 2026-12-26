@@ -1,0 +1,35 @@
+<!DOCTYPE html><html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Encomenda — SEARA</title><meta name="description" content="SEARA — confirma a tua encomenda e paga por M-Pesa ou e-Mola."><link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%23111%22/><text x=%2250%22 y=%2268%22 font-size=%2254%22 text-anchor=%22middle%22 fill=%22%23fff%22 font-family=%22Georgia%22>A</text></svg>"><link rel="stylesheet" href="style.css?v=seara2"><script src="img-1.js?v=seara2"></script><script src="img-2.js?v=seara2"></script><script src="img-3.js?v=seara2"></script><script src="img-swap.js?v=seara2"></script></head><body><header class="top"><button id="burger" aria-label="Abrir menu" aria-expanded="false"><i></i><i></i><i></i></button><div class="logo"><a href="index.html">SEARA</a></div><a class="topconta" href="conta.html" id="loginBtn">Entrar / Criar conta</a></header>
+<nav class="menu" id="menu" aria-label="Menu"><button class="fechar" aria-label="Fechar menu">Fechar</button><small>SEARA</small><a class="big" href="index.html#loja">Comprar</a><a class="big" href="index.html#loja" data-cat="padaria">Padaria</a><a class="big" href="index.html#loja" data-cat="queijaria">Queijaria</a><a class="big" href="index.html#loja" data-cat="despensa">Despensa</a><a class="big" href="index.html#loja" data-cat="frescos">Frescos</a><a class="big" href="index.html#loja" data-cat="cabazes">Cabazes</a><a class="big" href="index.html#quinta">A quinta</a><div class="menubtns"><a class="solid" href="conta.html">A minha conta</a><a href="encomenda.html">A minha encomenda<span id="encCount" style="display:none"></span></a><a href="chat.html">Falar connosco</a></div></nav><main class="pagina"><div class="wrap" style="max-width:680px"><span class="eyebrow">A tua encomenda</span><h1 style="margin-top:10px">Confirmar encomenda</h1>
+<div id="itens" style="margin-top:22px"></div>
+<div class="line" style="font-size:17px"><span>Total</span><b id="total"></b></div>
+<form id="f"><label>Nome completo</label><input name="nome" required autocomplete="name">
+<label>Número de telemóvel para pagamento</label><input name="tel" required inputmode="tel" placeholder="84 000 0000">
+<label>Morada de entrega</label><input name="morada" required placeholder="Bairro, cidade">
+<label>Método de pagamento</label><select name="pay"><option>M-Pesa</option><option>e-Mola</option></select>
+<label>Notas (opcional)</label><textarea name="notas" rows="2" placeholder="Alguma preferência ou indicação de entrega"></textarea>
+<button class="btn" id="confirmar" style="width:100%;margin-top:26px">Confirmar encomenda</button>
+<p id="msg" style="font-weight:600;margin-top:16px"></p></form></div></main><footer><div><div class="logo">SEARA</div><p>Mercearia de quinta de alto nível: pão, queijos, frescos e despensa feitos com a natureza, entregues à sua porta.</p></div>
+<div class="col"><h4>Comprar</h4><a href="index.html#loja">O melhor da quinta</a><a href="index.html#loja" data-cat="padaria">Padaria</a><a href="index.html#loja" data-cat="queijaria">Queijaria</a><a href="index.html#loja" data-cat="cabazes">Cabazes</a></div>
+<div class="col"><h4>Ajuda</h4><a href="chat.html">Chat</a><a href="conta.html">A minha conta</a><a href="encomenda.html">Encomenda</a><a href="termos.html">Entregas e devoluções</a></div>
+<div class="col"><h4>A quinta</h4><a href="index.html#quinta">Trabalhar com a natureza</a><a href="privacidade.html">Privacidade</a><a href="termos.html">Termos</a></div>
+<div class="copy"><span>© 2026 SEARA. Todos os direitos reservados.</span><span>Preços em MT</span></div></footer><script src="produtos.js?v=seara2"></script><script src="supabase.js?v=seara2"></script><script src="app.js?v=seara2"></script><script>
+function desenhar(){var c=carrinho();var t=0;
+itens.innerHTML=c.length?c.map(function(i,idx){var p=PRODUTOS.find(x=>x.id===i.id);if(!p)return '';t+=p.preco*i.q;
+return '<div class="line"><span><b>'+p.nome+'</b>'+(i.tamanho?'<br><small>Formato '+i.tamanho+'</small>':'')+'<br><small>'+fmt(p.preco)+' × '+i.q+'</small></span><span><button class="btn small ghost" style="margin:0" onclick="mudar('+idx+',-1)">−</button> <button class="btn small ghost" style="margin:0" onclick="mudar('+idx+',1)">+</button> <b>'+fmt(p.preco*i.q)+'</b></span></div>'}).join(''):'<p>A encomenda está vazia. <a href="index.html#loja"><u>Ver a loja</u></a></p>';
+total.textContent=fmt(t);return t;}
+function mudar(idx,d){var c=carrinho();if(c[idx]){c[idx].q+=d;if(c[idx].q<1)c.splice(idx,1);}guardar(c);desenhar();}
+desenhar();
+f.onsubmit=async function(e){e.preventDefault();if(!logado()){pedirLogin('encomenda.html');return;}
+var c=carrinho();if(!c.length){msg.textContent='A encomenda está vazia.';return;}
+var fd=new FormData(f);if(!String(fd.get('nome')||'').trim()){msg.textContent='Escreve o teu nome completo.';return;}
+var tel=String(fd.get('tel')).replace(/\D/g,'').replace(/^258/,'');
+if(!/^8[2-7]\d{7}$/.test(tel)){msg.textContent='Número inválido. Escreve um número moçambicano de 9 dígitos.';return;}
+confirmar.disabled=true;confirmar.textContent='A enviar…';
+var items=c.map(function(i){var p=PRODUTOS.find(x=>x.id===i.id);return p?{id:p.id,nome:p.nome+(i.tamanho?' — '+i.tamanho:''),qtd:i.q,preco:p.preco}:null;}).filter(Boolean);
+if(!items.length){msg.textContent='A encomenda está vazia.';confirmar.disabled=false;confirmar.textContent='Confirmar encomenda';return;}
+try{var n=await saveOrder(items,fd.get('nome'),tel,localStorage.seara_email||'',desenhar(),fd.get('pay'),fd.get('notas'),fd.get('morada'));
+localStorage.seara_cart='[]';contar();desenhar();
+msg.innerHTML='Encomenda <b>'+n+'</b> registada. Vais receber o pedido de pagamento no número '+tel+' para confirmar com o PIN. Obrigado.';f.reset();}
+catch(err){msg.textContent='Não foi possível enviar: '+err.message;}
+confirmar.disabled=false;confirmar.textContent='Confirmar encomenda';};
+</script></body></html>

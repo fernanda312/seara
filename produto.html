@@ -1,0 +1,39 @@
+<!DOCTYPE html><html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Produto — SEARA</title><meta name="description" content="SEARA — detalhe do produto, formato, origem, entrega e pagamento. Preços em MT."><link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%23111%22/><text x=%2250%22 y=%2268%22 font-size=%2254%22 text-anchor=%22middle%22 fill=%22%23fff%22 font-family=%22Georgia%22>A</text></svg>"><link rel="stylesheet" href="style.css?v=seara2"><script src="img-1.js?v=seara2"></script><script src="img-2.js?v=seara2"></script><script src="img-3.js?v=seara2"></script><script src="img-swap.js?v=seara2"></script></head><body><header class="top"><button id="burger" aria-label="Abrir menu" aria-expanded="false"><i></i><i></i><i></i></button><div class="logo"><a href="index.html">SEARA</a></div><a class="topconta" href="conta.html" id="loginBtn">Entrar / Criar conta</a></header>
+<nav class="menu" id="menu" aria-label="Menu"><button class="fechar" aria-label="Fechar menu">Fechar</button><small>SEARA</small><a class="big" href="index.html#loja">Comprar</a><a class="big" href="index.html#loja" data-cat="padaria">Padaria</a><a class="big" href="index.html#loja" data-cat="queijaria">Queijaria</a><a class="big" href="index.html#loja" data-cat="despensa">Despensa</a><a class="big" href="index.html#loja" data-cat="frescos">Frescos</a><a class="big" href="index.html#loja" data-cat="cabazes">Cabazes</a><a class="big" href="index.html#quinta">A quinta</a><div class="menubtns"><a class="solid" href="conta.html">A minha conta</a><a href="encomenda.html">A minha encomenda<span id="encCount" style="display:none"></span></a><a href="chat.html">Falar connosco</a></div></nav><main class="pagina"><div class="wrap"><p class="eyebrow" id="crumb"></p>
+<div class="prod" style="margin-top:18px"><div><div class="gal"><img id="foto" alt=""></div>
+<div class="thumbs"><button id="t1" class="on"><img id="th1" alt="Vista principal"></button><button id="t2"><img id="th2" alt="Vista alternativa"></button></div></div>
+<div><span class="eyebrow" id="cat"></span><h1 id="nome" style="margin-top:8px"></h1>
+<p class="price" id="preco"></p><p class="sub" id="cor" style="margin-top:2px"></p>
+<p style="margin-top:18px;color:#3d3a35" id="desc"></p>
+<label id="tamLabel">Formato</label><div class="tams" id="tamanhos"></div>
+<button class="btn" id="add" style="width:100%;margin-top:26px">Adicionar à encomenda</button>
+<a class="btn ghost" href="encomenda.html" style="width:100%;margin-top:10px">Ver a encomenda</a>
+<p id="msg" style="font-weight:600;margin-top:14px"></p>
+<div class="acc">
+<details open><summary>Ingredientes e conservação <span>+</span></summary><p id="material"></p></details>
+<details><summary>Entrega <span>+</span></summary><p>Entrega em todo o país. Confirmamos prazo e custo no chat antes do envio.</p></details>
+<details><summary>Pagamento <span>+</span></summary><p>M-Pesa ou e-Mola: ao confirmar a encomenda, recebes o pedido de pagamento no teu número e confirmas com o PIN.</p></details>
+<details><summary>Trocas <span>+</span></summary><p>Produtos frescos com problema de qualidade são substituídos ou reembolsados; fale connosco no chat no dia da entrega.</p></details>
+</div></div></div>
+<section style="padding:70px 0 0"><div class="sec-head"><div><span class="eyebrow">Da mesma quinta</span><h2>Também vai gostar</h2></div></div>
+<div class="grid" id="rel"></div></section></div></main><footer><div><div class="logo">SEARA</div><p>Mercearia de quinta de alto nível: pão, queijos, frescos e despensa feitos com a natureza, entregues à sua porta.</p></div>
+<div class="col"><h4>Comprar</h4><a href="index.html#loja">O melhor da quinta</a><a href="index.html#loja" data-cat="padaria">Padaria</a><a href="index.html#loja" data-cat="queijaria">Queijaria</a><a href="index.html#loja" data-cat="cabazes">Cabazes</a></div>
+<div class="col"><h4>Ajuda</h4><a href="chat.html">Chat</a><a href="conta.html">A minha conta</a><a href="encomenda.html">Encomenda</a><a href="termos.html">Entregas e devoluções</a></div>
+<div class="col"><h4>A quinta</h4><a href="index.html#quinta">Trabalhar com a natureza</a><a href="privacidade.html">Privacidade</a><a href="termos.html">Termos</a></div>
+<div class="copy"><span>© 2026 SEARA. Todos os direitos reservados.</span><span>Preços em MT</span></div></footer><script src="produtos.js?v=seara2"></script><script src="supabase.js?v=seara2"></script><script src="app.js?v=seara2"></script><script>
+var id=new URLSearchParams(location.search).get('id');
+var p=PRODUTOS.find(x=>x.id===id)||PRODUTOS[0];
+document.title=p.nome+' — SEARA';
+crumb.innerHTML='<a href="index.html#loja"><u>Comprar</u></a> · '+CATNOME[p.cat];
+cat.textContent=CATNOME[p.cat];nome.textContent=p.nome;preco.textContent=fmt(p.preco);cor.textContent=p.cor;desc.textContent=p.desc;material.textContent=p.material;
+foto.src=p.img;foto.alt=p.nome;th1.src=p.img;th2.src=p.img2||p.img;
+t1.onclick=function(){foto.src=p.img;t1.classList.add('on');t2.classList.remove('on');};
+t2.onclick=function(){foto.src=p.img2||p.img;t2.classList.add('on');t1.classList.remove('on');};
+var tams=p.formatos||['Único'];
+tamanhos.innerHTML=tams.map(t=>'<button data-t="'+t+'">'+t+'</button>').join('');
+var sel=null;
+tamanhos.querySelectorAll('button').forEach(b=>b.onclick=function(){tamanhos.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');sel=b.dataset.t;msg.textContent='';});
+document.getElementById('add').onclick=function(){if(!sel){msg.textContent='Escolhe primeiro o formato.';return;}adicionar(p.id,sel,1);msg.textContent=p.nome+' ('+sel+') adicionado à encomenda.';};
+var rel=PRODUTOS.filter(x=>x.cat===p.cat&&x.id!==p.id).concat(PRODUTOS.filter(x=>x.cat!==p.cat)).slice(0,4);
+document.getElementById('rel').innerHTML=rel.map(cardHTML).join('');
+</script></body></html>
